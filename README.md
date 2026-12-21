@@ -46,8 +46,6 @@ testet ihn dort automatisch. **Abgabe:** Was zum Stichtag im Repository liegt.
   viele tausend Nachrichten.
 - Ist das Guthaben aufgebraucht: in OpenCode mit `/models` auf ein kostenloses
   Modell wechseln und weiterarbeiten, ansonsten beim Dozenten melden.
-- Etwas Guthaben bis zur Bewertung übrig lassen: Die Gespräche der Bewertung
-  laufen über den eigenen Schlüssel (siehe *Abgabe und Bewertung*).
 - Der Schlüssel funktioniert nur mit diesem Modell, auch in OpenCode
   (`opencode.jsonc` ist passend eingestellt). Andere Modelle werden abgelehnt.
 - Der Schlüssel ist persönlich und **gehört nie in den Code, ins Docker-Image
@@ -413,8 +411,7 @@ Schritt 2, nicht per Datei-Upload.
 - Nur Repositories mit genau diesem Namen werden eingesammelt.
 - `prof-sky` muss als Collaborator eingeladen sein.
 - Bewertet wird der Stand zum Stichtag (Termin: siehe Vorlesung). Was danach
-  hochgeladen wird, zählt nicht. Nach dem Stichtag bis zur Bewertung bitte
-  nichts mehr hochladen.
+  hochgeladen wird, zählt nicht.
 
 Das Repository bleibt privat, damit niemand die Strategie abschreiben kann.
 Zum Stichtag liegen dort:
@@ -437,8 +434,7 @@ Selbst ist dafür nichts zu tun, alles startet der Dozent nach dem Stichtag:
 
 1. **Über GitHub Actions im eigenen Repository:** Der Dozent startet dort den
    *Vertragstest* und den *Live-Dienst* (wie in Schritt 6). Das Testprogramm
-   chattet dann mit dem Live-Dienst. Die Gespräche laufen über den eigenen
-   Schlüssel aus dem Secret.
+   chattet dann mit dem Live-Dienst.
 2. **Lokal beim Dozenten:** Zusätzlich wird jede Abgabe geklont, der Quellcode
    durchgesehen und das Programm mit einer eigenen Zwischenstation gebaut und
    gestartet, die Ausfälle simuliert und das Modell prüft:
@@ -450,7 +446,7 @@ Selbst ist dafür nichts zu tun, alles startet der Dozent nach dem Stichtag:
 
 Damit das klappt, muss zum Stichtag gelten:
 
-- Das Secret `OPENROUTER_API_KEY` ist eingerichtet und es ist noch etwas Guthaben übrig.
+- Das Secret `OPENROUTER_API_KEY` ist eingerichtet.
 - Der Vertragstest beim letzten Commit ist grün.
 - Die Dateien in `.github/workflows/` sind unverändert aus der Vorlage.
 
